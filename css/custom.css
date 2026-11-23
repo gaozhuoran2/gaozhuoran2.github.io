@@ -136,3 +136,21 @@ mjx-assistive-mml {
 #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky-second {
   background: #49b1f5;
 }
+
+/* ============================================================
+   论文树 / 笔记页：侧栏去掉「分类 / 标签 / 归档」三个卡片
+   ------------------------------------------------------------
+   主题 layout.pug 会给页面容器生成 class（<div class="page type-<page.type>" id="body-wrap">）：
+     论文树页 → #body-wrap.type-papers    笔记页 → #body-wrap.type-notes
+   其它页面（主页/文章/日记等）不受影响。
+   想让日记页（type-diary）也去掉，照抄加一行 #body-wrap.type-diary 即可。
+   选择器带 id + class，优先级足够，不需要 !important。
+   ============================================================ */
+#body-wrap.type-papers #aside-content .card-categories,
+#body-wrap.type-papers #aside-content .card-tags,
+#body-wrap.type-papers #aside-content .card-archives,
+#body-wrap.type-notes #aside-content .card-categories,
+#body-wrap.type-notes #aside-content .card-tags,
+#body-wrap.type-notes #aside-content .card-archives {
+  display: none;
+}
